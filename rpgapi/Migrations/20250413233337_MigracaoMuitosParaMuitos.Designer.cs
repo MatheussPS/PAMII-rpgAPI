@@ -12,8 +12,8 @@ using RpgApi.Data;
 namespace RpgApi.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20250427181605_MigracaoUsuario")]
-    partial class MigracaoUsuario
+    [Migration("20250413233337_MigracaoMuitosParaMuitos")]
+    partial class MigracaoMuitosParaMuitos
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,14 +38,16 @@ namespace RpgApi.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar");
 
                     b.Property<int>("PersonagemId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PersonagemId");
+                    b.HasIndex("PersonagemId")
+                        .IsUnique();
 
                     b.ToTable("TB_ARMAS", (string)null);
 
@@ -114,7 +116,8 @@ namespace RpgApi.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar");
 
                     b.HasKey("Id");
 
@@ -125,19 +128,19 @@ namespace RpgApi.Migrations
                         {
                             Id = 1,
                             Dano = 39,
-                            Nome = "Paralizar"
+                            Nome = "Adormecer"
                         },
                         new
                         {
                             Id = 2,
                             Dano = 41,
-                            Nome = "Fritar"
+                            Nome = "Congelar"
                         },
                         new
                         {
                             Id = 3,
                             Dano = 37,
-                            Nome = "Entrar na mente"
+                            Nome = "Hipnotizar"
                         });
                 });
 
@@ -164,12 +167,16 @@ namespace RpgApi.Migrations
                     b.Property<int>("Forca")
                         .HasColumnType("int");
 
+                    b.Property<byte[]>("FotoPersonagem")
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<int>("Inteligencia")
                         .HasColumnType("int");
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar");
 
                     b.Property<int>("PontosVida")
                         .HasColumnType("int");
@@ -361,7 +368,8 @@ namespace RpgApi.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar");
 
                     b.Property<byte[]>("Foto")
                         .HasColumnType("varbinary(max)");
@@ -380,12 +388,14 @@ namespace RpgApi.Migrations
 
                     b.Property<string>("Perfil")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar")
                         .HasDefaultValue("Jogador");
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("Varchar");
 
                     b.HasKey("Id");
 
@@ -395,21 +405,21 @@ namespace RpgApi.Migrations
                         new
                         {
                             Id = 1,
-                            Email = "email@gmail.com",
+                            Email = "seuEmail@gmail.com",
                             Latitude = -23.520024100000001,
                             Longitude = -46.596497999999997,
-                            PasswordHash = new byte[] { 21, 250, 209, 66, 136, 12, 69, 190, 122, 116, 16, 39, 161, 89, 220, 154, 217, 96, 208, 21, 52, 69, 147, 166, 5, 126, 128, 175, 184, 144, 216, 81, 17, 93, 32, 99, 55, 140, 150, 17, 186, 248, 177, 207, 111, 218, 143, 139, 49, 133, 32, 15, 41, 194, 125, 173, 97, 91, 230, 162, 95, 129, 49, 45 },
-                            PasswordSalt = new byte[] { 202, 82, 235, 120, 40, 214, 122, 50, 160, 110, 49, 189, 213, 24, 177, 22, 120, 45, 87, 72, 8, 161, 165, 173, 125, 227, 220, 8, 2, 165, 221, 228, 121, 78, 58, 203, 72, 169, 173, 77, 93, 131, 53, 4, 109, 89, 21, 92, 236, 16, 238, 200, 14, 103, 241, 74, 216, 206, 25, 169, 6, 193, 129, 229, 142, 193, 163, 38, 243, 182, 54, 95, 144, 19, 216, 84, 88, 13, 169, 197, 81, 65, 14, 180, 51, 164, 223, 52, 13, 72, 154, 124, 231, 90, 5, 55, 215, 210, 67, 161, 9, 235, 161, 44, 70, 107, 101, 76, 163, 83, 70, 116, 154, 0, 165, 194, 94, 196, 40, 79, 112, 76, 194, 100, 102, 185, 227, 75 },
+                            PasswordHash = new byte[] { 132, 200, 32, 16, 119, 180, 143, 166, 116, 136, 207, 198, 5, 162, 203, 162, 215, 180, 2, 164, 91, 48, 201, 248, 76, 74, 242, 155, 201, 71, 1, 140, 173, 249, 81, 127, 220, 82, 33, 228, 92, 36, 104, 9, 161, 97, 163, 83, 64, 64, 172, 84, 197, 155, 254, 119, 92, 177, 200, 124, 252, 234, 190, 143 },
+                            PasswordSalt = new byte[] { 173, 100, 51, 130, 186, 219, 250, 3, 106, 131, 96, 175, 29, 186, 191, 151, 176, 158, 153, 39, 30, 75, 219, 32, 179, 84, 153, 183, 132, 183, 251, 213, 240, 65, 110, 40, 219, 246, 84, 152, 25, 178, 222, 8, 1, 231, 230, 164, 253, 85, 159, 20, 67, 56, 206, 53, 94, 132, 47, 90, 250, 249, 1, 52, 166, 15, 23, 217, 18, 209, 133, 119, 196, 144, 35, 175, 82, 91, 121, 219, 205, 77, 206, 64, 215, 10, 77, 55, 211, 217, 98, 66, 30, 236, 115, 22, 95, 25, 19, 248, 127, 228, 179, 82, 230, 140, 38, 199, 89, 32, 166, 116, 101, 215, 243, 189, 47, 116, 62, 192, 25, 25, 56, 183, 195, 101, 231, 200 },
                             Perfil = "Admin",
-                            Username = "userAdm"
+                            Username = "UsuarioAdmin"
                         });
                 });
 
             modelBuilder.Entity("RpgApi.Models.Arma", b =>
                 {
                     b.HasOne("RpgApi.Models.Personagem", "Personagem")
-                        .WithMany("Arma")
-                        .HasForeignKey("PersonagemId")
+                        .WithOne("Arma")
+                        .HasForeignKey("RpgApi.Models.Arma", "PersonagemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -428,13 +438,13 @@ namespace RpgApi.Migrations
             modelBuilder.Entity("RpgApi.Models.PersonagemHabilidade", b =>
                 {
                     b.HasOne("RpgApi.Models.Habilidade", "Habilidade")
-                        .WithMany()
+                        .WithMany("PersonagemHabilidades")
                         .HasForeignKey("HabilidadeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("RpgApi.Models.Personagem", "Personagem")
-                        .WithMany()
+                        .WithMany("PersonagemHabilidades")
                         .HasForeignKey("PersonagemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -444,9 +454,16 @@ namespace RpgApi.Migrations
                     b.Navigation("Personagem");
                 });
 
+            modelBuilder.Entity("RpgApi.Models.Habilidade", b =>
+                {
+                    b.Navigation("PersonagemHabilidades");
+                });
+
             modelBuilder.Entity("RpgApi.Models.Personagem", b =>
                 {
                     b.Navigation("Arma");
+
+                    b.Navigation("PersonagemHabilidades");
                 });
 
             modelBuilder.Entity("RpgApi.Models.Usuario", b =>
